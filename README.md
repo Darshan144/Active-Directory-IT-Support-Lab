@@ -79,3 +79,92 @@ The exact underlying cause of the triple fault was not conclusively established.
 This repository will be updated as additional lab configurations, screenshots, and troubleshooting scenarios are completed.
 
 *This is an independently developed educational home lab, not a production corporate environment.*
+
+---
+
+## Day 2 – Active Directory and DNS Deployment
+
+### Objective
+
+Deploy and configure Active Directory Domain Services (AD DS) and DNS to establish a centralised identity and network management environment for TechCorp.
+
+### Environment Configuration
+
+| Component | Configuration |
+|---|---|
+| Operating System | Windows Server 2022 Standard Evaluation |
+| Hypervisor | Oracle VirtualBox |
+| Domain Controller | TECHCORP-DC01 |
+| Domain Name | ad.techcorp.test |
+| NetBIOS Name | TECHCORP |
+| Static IP Address | 192.168.100.10 |
+| Subnet Mask | 255.255.255.0 |
+| Forest Functional Level | Windows Server 2016 |
+| Domain Functional Level | Windows Server 2016 |
+
+### Tasks Completed
+
+- Installed Active Directory Domain Services.
+- Promoted Windows Server to a Domain Controller.
+- Created a new Active Directory forest and domain.
+- Configured DNS and static internal network addressing.
+- Verified Active Directory Users and Computers.
+- Troubleshot unwanted DNS records associated with the NAT network adapter.
+- Verified internal and external DNS resolution.
+- Verified LDAP service records and domain controller discovery.
+- Created an Active Directory-integrated reverse lookup zone with secure dynamic updates.
+
+### Troubleshooting and Resolution
+
+**Issue:** The domain controller's DNS records contained multiple IP addresses associated with its internal and NAT network adapters.
+
+**Potential impact:** Domain clients could resolve the domain controller to an IP address that was inaccessible from the internal network.
+
+**Resolution:**
+
+- Disabled DNS address registration on the NAT adapter.
+- Configured the server's DNS client settings.
+- Removed unwanted NAT-related A and AAAA records.
+- Flushed the DNS resolver cache.
+- Initiated DNS record re-registration.
+- Verified that the domain and server hostname resolved to 192.168.100.10.
+
+### Diagnostic Commands
+
+- `ipconfig /all` — Inspect network configuration.
+- `dcdiag /q` — Identify domain controller diagnostic errors.
+- `dcdiag /test:dns /v` — Perform DNS diagnostics.
+- `ipconfig /flushdns` — Clear the DNS resolver cache.
+- `ipconfig /registerdns` — Initiate DNS record registration.
+- `nltest /dsregdns` — Refresh domain controller DNS registration.
+- `nltest /dsgetdc:ad.techcorp.test /force` — Verify domain controller discovery.
+- `nslookup` — Verify DNS name resolution and service records.
+
+### Implementation Evidence
+
+1. [Domain Configuration](screenshots/day-02/01-domain-configuration.png)
+2. [Prerequisite Checks](screenshots/day-02/02-prerequisites-check.png)
+3. [Domain Controller Verification](screenshots/day-02/03-domain-controller.png)
+4. [Active Directory Management](screenshots/day-02/04-active-directory.png)
+5. [DNS Records Configuration](screenshots/day-02/05-dns-records.png)
+6. [DNS Resolution Verification](screenshots/day-02/06-dns-verification.png)
+
+### Known Limitations
+
+- The NAT adapter uses DHCP, resulting in a DNS diagnostic warning.
+- Reverse lookup zone creation is complete, but PTR record configuration and reverse resolution verification remain pending.
+- Client-side domain connectivity will be validated in a subsequent lab.
+
+### Skills Demonstrated
+
+- Windows Server Administration
+- Active Directory Domain Services
+- DNS Administration and Troubleshooting
+- TCP/IP Configuration
+- Network Diagnostics
+- Technical Documentation
+- Infrastructure Troubleshooting
+
+### Outcome
+
+Successfully deployed the TechCorp Active Directory domain and verified core DNS functionality from the domain controller, establishing the foundation for centralised user management, workstation integration and enterprise IT support operations.
