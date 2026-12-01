@@ -168,3 +168,118 @@ Deploy and configure Active Directory Domain Services (AD DS) and DNS to establi
 ### Outcome
 
 Successfully deployed the TechCorp Active Directory domain and verified core DNS functionality from the domain controller, establishing the foundation for centralised user management, workstation integration and enterprise IT support operations.
+---
+
+## Day 3 – Active Directory User and Group Management
+
+### Objective
+
+Simulate enterprise employee onboarding and identity management
+using Active Directory organisational units, user accounts and
+security groups.
+
+### Environment
+
+| Component | Configuration |
+|---|---|
+| Domain Controller | TECHCORP-DC01 |
+| Domain | ad.techcorp.test |
+| Operating System | Windows Server 2022 |
+| Management Tool | Active Directory Users and Computers (ADUC) |
+
+### Organisational Structure
+
+- TechCorp
+  - IT
+  - HR
+  - Finance
+  - Sales
+
+### Security Group Configuration
+
+| Department | Security Group | Scope | Type |
+|---|---|---|---|
+| IT | SG_IT | Global | Security |
+| HR | SG_HR | Global | Security |
+| Finance | SG_Finance | Global | Security |
+| Sales | SG_Sales | Global | Security |
+
+### Tasks Completed
+
+- Created a parent organisational unit named TechCorp.
+- Created four departmental organisational units.
+- Created employee domain user accounts.
+- Configured temporary passwords for employee onboarding.
+- Enabled password changes at the next user logon.
+- Created department-specific security groups.
+- Assigned employees to their respective security groups.
+- Verified group membership using ADUC.
+- Retained standard Domain Users membership.
+- Practised group-based access management.
+
+### Troubleshooting and Resolution
+
+#### Issue 1: Password Policy Error
+
+**Problem:** Active Directory rejected the password during
+employee account creation because it did not meet the domain
+password policy requirements.
+
+**Resolution:**
+- Entered a new password that satisfied the password policy.
+- Retained the existing domain security policy.
+- Successfully created the employee account.
+
+**Lesson Learned:** Password policy requirements must be
+followed during employee onboarding without weakening
+existing security controls.
+
+#### Issue 2: Security Group Self-Membership Error
+
+**Problem:** An attempt was made to add a security group
+as a member of itself.
+
+**Error:** A group cannot be made a member of itself.
+
+**Resolution:**
+- Identified the incorrect group membership operation.
+- Selected the employee account instead of the security group.
+- Successfully added the employee to the appropriate group.
+- Verified membership through the Member Of tab.
+
+**Lesson Learned:** Understanding the difference between
+Members and Member Of is essential for accurate Active
+Directory administration.
+
+### Implementation Evidence
+
+1. [Organisational Units](screenshots/day-03/01-organisational-units.png)
+2. [Password Policy Error](screenshots/day-03/02-password-policy-error.png)
+3. [Users and Security Groups](screenshots/day-03/03-users-and-security-groups.png)
+4. [Group Membership Verification](screenshots/day-03/04-group-membership-verification.png)
+
+### Skills Demonstrated
+
+- Active Directory Administration
+- Organisational Unit Management
+- Employee Account Provisioning
+- User Onboarding
+- Security Group Management
+- Identity and Access Management (IAM)
+- Role-Based Access Control Fundamentals
+- Password Policy Troubleshooting
+- Group Membership Troubleshooting
+- Technical Documentation
+
+### Outcome
+
+Established a departmental identity management structure
+within the TechCorp Active Directory environment.
+
+Successfully practised employee account provisioning,
+security group administration and membership verification,
+providing a foundation for workstation integration,
+Group Policy management and resource access control.
+
+Client-side authentication and resource permissions will
+be tested in subsequent lab sessions.
