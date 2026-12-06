@@ -283,3 +283,227 @@ Group Policy management and resource access control.
 
 Client-side authentication and resource permissions will
 be tested in subsequent lab sessions.
+---
+
+# Day 4 – Windows 11 Deployment and Active Directory Domain Join
+
+## Objective
+
+Deploy a Windows 11 Pro workstation, configure network connectivity, join the TechCorp Active Directory domain, and verify successful employee authentication in a simulated corporate IT environment.
+
+## Environment Configuration
+
+| Component | Configuration |
+|---|---|
+| Hypervisor | Oracle VirtualBox |
+| Client OS | Windows 11 Pro |
+| Client Hostname | TECHCORP-PC01 |
+| Domain Controller | TECHCORP-DC01 |
+| Server OS | Windows Server 2022 |
+| Active Directory Domain | ad.techcorp.test |
+| Internal Network | TechCorp-LAN |
+| Client IP Address | 192.168.100.20 |
+| Server IP Address | 192.168.100.10 |
+| Subnet Mask | 255.255.255.0 |
+| Preferred DNS Server | 192.168.100.10 |
+| Local Administrator | LabAdmin |
+| Test Domain User | TECHCORP\tim.david |
+
+## Tasks Completed
+
+### 1. Windows 11 Virtual Machine Deployment
+
+- Created a dedicated Windows 11 virtual machine.
+- Configured EFI, TPM 2.0 and virtual hardware resources.
+- Configured NAT and internal network adapters.
+- Installed Windows 11 Pro.
+- Configured a local administrator account.
+- Assigned the corporate workstation hostname TECHCORP-PC01.
+
+### 2. Network and DNS Configuration
+
+- Identified network adapters using MAC addresses and IP configuration.
+- Configured a static IPv4 address on the internal network adapter.
+- Assigned the Active Directory server as the preferred DNS server.
+- Temporarily disabled the NAT adapter to prevent DNS conflicts during domain joining.
+- Verified communication between the workstation and domain controller.
+
+### 3. Active Directory Domain Join
+
+- Verified domain controller availability using Windows diagnostic commands.
+- Joined TECHCORP-PC01 to the ad.techcorp.test domain.
+- Authenticated using domain administrator credentials.
+- Restarted the workstation to apply domain membership.
+
+### 4. Employee Authentication
+
+- Successfully signed in using the domain account TECHCORP\tim.david.
+- Verified the authenticated user identity using the whoami command.
+- Confirmed workstation registration in Active Directory Users and Computers.
+- Verified the workstation's fully qualified DNS name.
+
+## Troubleshooting and Resolution
+
+### Issue 1 – Windows 11 Installation Stuck at 75%
+
+**Symptoms:**
+- Installation progress stopped at 75%.
+- Virtual machine became unresponsive during installation.
+
+**Investigation:**
+- Reviewed host resource utilisation using Task Manager.
+- Examined VirtualBox logs and Windows Setup error logs.
+- Identified host suspend/resume events and VM timing delays.
+
+**Resolution:**
+- Adjusted virtual machine resources.
+- Temporarily disconnected the NAT network adapter.
+- Removed incomplete installation partitions.
+- Performed a clean Windows 11 installation.
+
+**Result:**
+Installation progressed to completion. The exact underlying cause was not conclusively established.
+
+### Issue 2 – Black Screen After Installation
+
+**Symptoms:**
+- Black screen with a visible mouse cursor.
+- Task Manager did not open.
+
+**Resolution:**
+- Powered off the virtual machine.
+- Removed the Windows installation ISO from the virtual optical drive.
+- Restarted the workstation from its virtual hard disk.
+
+**Result:**
+Windows successfully entered the initial setup environment and subsequently reached the desktop.
+
+### Issue 3 – Network Connectivity and DNS Failure
+
+**Symptoms:**
+- Ping returned "General failure".
+- DNS lookup returned "No response from server".
+- Domain controller discovery returned ERROR_NO_SUCH_DOMAIN (1355).
+
+**Root Cause:**
+An incorrect static IPv4 address was assigned to the workstation.
+
+Incorrect: 198.168.100.20
+
+Correct: 192.168.100.20
+
+The incorrect address placed the workstation on a different subnet from the domain controller.
+
+**Resolution:**
+- Reviewed the network configuration using ipconfig /all.
+- Corrected the workstation's IPv4 address.
+- Repeated connectivity, DNS and domain discovery tests.
+
+**Result:**
+- Successful ping with 0% packet loss.
+- Average response time of 1 ms.
+- Successful DNS resolution.
+- Successful domain controller discovery.
+
+### Issue 4 – Domain Join Authentication Failure
+
+**Symptoms:**
+Windows initially reported an incorrect username or password during domain joining.
+
+**Resolution:**
+Retried authentication using the full domain administrator username format:
+
+Administrator@ad.techcorp.test
+
+**Result:**
+The workstation successfully joined the domain. The exact cause of the initial credential failure was not independently established.
+
+## Diagnostic Commands
+
+| Command | Purpose |
+|---|---|
+| ipconfig /all | Inspect network adapter and IP configuration |
+| ping 192.168.100.10 | Verify connectivity to the domain controller |
+| nslookup ad.techcorp.test | Verify DNS resolution |
+| nltest /dsgetdc:ad.techcorp.test | Discover the Active Directory domain controller |
+| whoami | Verify the authenticated user identity |
+| ncpa.cpl | Access network adapter settings |
+| sysdm.cpl | Access computer name and domain membership settings |
+
+## Implementation Evidence
+
+### Virtual Machine Configuration
+
+![Windows 11 VM Configuration](screenshots/day-04/01-windows11-vm-configuration.png)
+
+### Internal Network Configuration
+
+![Internal Network Configuration](screenshots/day-04/02-internal-network-configuration.png)
+
+### Windows 11 Pro Selection
+
+![Windows 11 Pro Selection](screenshots/day-04/03-windows11-pro-selection.png)
+
+### Successful Windows Installation
+
+![Windows Installation Success](screenshots/day-04/04-windows11-installation-success.png)
+
+### Windows 11 Desktop
+
+![Windows 11 Desktop](screenshots/day-04/05-windows11-desktop.png)
+
+### Static IP Configuration
+
+![Client Static IP Configuration](screenshots/day-04/06-client-static-ip-configuration.png)
+
+### Network and DNS Verification
+
+![Network and DNS Verification](screenshots/day-04/07-network-and-dns-verification.png)
+
+### Successful Domain Join
+
+![Successful Domain Join](screenshots/day-04/08-successful-domain-join.png)
+
+### Employee Login
+
+![Employee Login Success](screenshots/day-04/09-employee-login-success.png)
+
+### Domain Authentication Verification
+
+![Domain Authentication Verification](screenshots/day-04/10-domain-authentication-verification.png)
+
+### Active Directory Computer Registration
+
+![Active Directory Computer Registration](screenshots/day-04/11-active-directory-computer-registration.png)
+
+## Skills Demonstrated
+
+- Windows 11 deployment and configuration
+- Virtual machine administration
+- Operating system installation troubleshooting
+- Log analysis and boot recovery
+- TCP/IP and static IP configuration
+- DNS troubleshooting
+- Active Directory domain joining
+- Domain user authentication
+- Computer account management
+- Structured IT incident troubleshooting
+- Technical documentation
+
+## Known Limitations and Pending Maintenance
+
+- The client NAT adapter remains temporarily disabled.
+- Pending Windows updates will be addressed during future maintenance.
+- The underlying cause of the initial installation freeze remains unconfirmed.
+- Domain user identity was verified using whoami; the logon server variable was not separately captured.
+- Group Policy enforcement and shared resource permissions will be implemented in subsequent lab stages.
+
+## Outcome
+
+Successfully deployed a Windows 11 Pro workstation and integrated it into the TechCorp Active Directory environment.
+
+Verified network connectivity, DNS resolution, domain controller discovery, domain membership, employee authentication and computer registration.
+
+The environment is now ready for practical IT Support scenarios, including password resets, account lockouts, Group Policy management and resource access administration.
+
+**Day 4 Status: Completed**
