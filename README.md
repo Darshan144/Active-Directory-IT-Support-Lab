@@ -507,3 +507,311 @@ Verified network connectivity, DNS resolution, domain controller discovery, doma
 The environment is now ready for practical IT Support scenarios, including password resets, account lockouts, Group Policy management and resource access administration.
 
 **Day 4 Status: Completed**
+
+---
+
+# Day 5 – IT Support and Service Desk Operations
+
+## Objective
+
+Develop practical Level 1 IT Support skills by simulating common employee support requests, managing Active Directory accounts, troubleshooting authentication issues, and documenting incident resolutions.
+
+## Environment Configuration
+
+| Component | Configuration |
+|---|---|
+| Domain Controller | TECHCORP-DC01 |
+| Client Workstation | TECHCORP-PC01 |
+| Server OS | Windows Server 2022 |
+| Client OS | Windows 11 Pro |
+| Active Directory Domain | ad.techcorp.test |
+| Administration Tool | Active Directory Users and Computers |
+| Policy Management Tool | Group Policy Management |
+| Test Employees | Tim David and John Smith |
+
+## Tasks Completed
+
+- Employee password reset.
+- Forced password change at next logon.
+- Domain password and account lockout policy inspection.
+- Account lockout policy configuration.
+- Account lockout simulation.
+- Employee account unlocking procedure.
+- Employee onboarding and security group membership.
+- Employee account disabling.
+- Service Desk incident documentation.
+
+## Support Ticket #INC-001 – Forgotten Password
+
+| Field | Details |
+|---|---|
+| Ticket ID | INC-001 |
+| Employee | Tim David |
+| Department | IT |
+| Category | Account and Access Management |
+| Priority | Medium (P3) |
+| Status | Resolved |
+
+### Issue Description
+
+The employee reported being unable to access the workstation due to a forgotten password.
+
+### Resolution
+
+1. Located the employee account in Active Directory Users and Computers.
+2. Simulated completion of employee identity verification.
+3. Reset the employee password using a temporary password.
+4. Enabled the requirement to change the password at next logon.
+5. Signed in to the Windows 11 workstation using the temporary password.
+6. Verified that Windows enforced the password change requirement.
+7. Successfully changed the employee password.
+
+### Outcome
+
+The password reset and mandatory password change were successfully demonstrated.
+
+### Evidence
+
+![Password Reset Success](screenshots/day-05/01-password-reset-success.png)
+
+![Password Change Required](screenshots/day-05/02-password-change-required.png)
+
+![Password Change Success](screenshots/day-05/03-password-change-success.png)
+
+## Support Ticket #INC-002 – Employee Account Lockout
+
+| Field | Details |
+|---|---|
+| Ticket ID | INC-002 |
+| Employee | Tim David |
+| Department | IT |
+| Category | Authentication and Account Access |
+| Priority | Medium (P3) |
+| Status | Resolved |
+
+### Issue Description
+
+The employee account became locked following repeated incorrect password attempts.
+
+### Initial Policy Investigation
+
+The existing domain password policy was inspected using:
+
+    net accounts /domain
+
+The investigation identified that the account lockout threshold was initially disabled.
+
+### Account Lockout Policy Configuration
+
+The Default Domain Policy was modified using Group Policy Management.
+
+Policy location:
+
+Computer Configuration
+→ Policies
+→ Windows Settings
+→ Security Settings
+→ Account Policies
+→ Account Lockout Policy
+
+| Policy | Previous Value | Configured Value |
+|---|---|---|
+| Account lockout threshold | Never | 5 invalid attempts |
+| Account lockout duration | 30 minutes | 30 minutes |
+| Reset account lockout counter | 30 minutes | 30 minutes |
+
+The five-attempt threshold was selected specifically for the simulated lab environment.
+
+### Policy Application and Verification
+
+The following commands were executed on the domain controller:
+
+    gpupdate /force
+    net accounts /domain
+
+Both Computer Policy and User Policy updates completed successfully.
+
+The effective domain policy confirmed the new account lockout threshold.
+
+### Account Lockout Simulation
+
+- Attempted authentication using incorrect passwords on TECHCORP-PC01.
+- Observed Windows authentication delays.
+- Successfully triggered the domain account lockout.
+- Confirmed the locked account status in Active Directory.
+
+### Resolution
+
+1. Located Tim David's account in Active Directory.
+2. Opened the employee account properties.
+3. Navigated to the Account tab.
+4. Selected the Unlock account option.
+5. Verified that the employee could subsequently access the Windows 11 workstation using the existing password.
+
+### Outcome
+
+Employee access was restored without requiring another password reset.
+
+The account unlocking procedure was demonstrated. However, automatic expiry of the configured lockout duration cannot be independently excluded as a contributing factor to the restored access.
+
+### Evidence
+
+![Initial Account Lockout Policy](screenshots/day-05/04-account-lockout-policy.png)
+
+![Account Lockout Policy Configuration](screenshots/day-05/05-account-lockout-policy-configuration.png)
+
+![Account Lockout Policy Verification](screenshots/day-05/06-account-lockout-policy-verification.png)
+
+![Employee Account Locked](screenshots/day-05/07-employee-account-locked.png)
+
+![Active Directory Lockout Confirmation](screenshots/day-05/08-account-lockout-confirmation.png)
+
+![Employee Access Restored](screenshots/day-05/09-account-unlock-success.png)
+
+## Support Ticket #REQ-003 – Employee Onboarding
+
+| Field | Details |
+|---|---|
+| Ticket ID | REQ-003 |
+| Employee | John Smith |
+| Department | Finance |
+| Category | User Provisioning |
+| Priority | Standard |
+| Status | Completed |
+
+### Implementation
+
+- Reused an existing employee account in the Finance organisational unit.
+- Applied the corporate user naming convention.
+- Assigned department-based security group membership.
+- Maintained standard domain user privileges.
+- Avoided unnecessary administrative permissions.
+
+### Account Configuration
+
+| Component | Value |
+|---|---|
+| Employee | John Smith |
+| Username | john.smith |
+| Organisational Unit | TechCorp/Finance |
+| Department Security Group | SG_Finance |
+| Account Type | Standard domain user |
+
+### Outcome
+
+Demonstrated employee account provisioning and department-based group assignment.
+
+Group membership completion was recorded based on the lab operator's confirmation.
+
+### Evidence
+
+![Employee Onboarding](screenshots/day-05/10-new-employee-onboarding.png)
+
+## Support Ticket #REQ-004 – Employee Offboarding
+
+| Field | Details |
+|---|---|
+| Ticket ID | REQ-004 |
+| Employee | John Smith |
+| Department | Finance |
+| Category | User Deprovisioning |
+| Priority | High |
+| Status | Account Disabled |
+
+### Issue Description
+
+A simulated HR request was received to revoke access for an employee leaving the organisation.
+
+### Resolution
+
+1. Located John Smith's account in the Finance organisational unit.
+2. Selected Disable Account in Active Directory Users and Computers.
+3. Confirmed that the account was successfully disabled.
+4. Retained the account instead of permanently deleting it.
+
+### Security Considerations
+
+- Prevent new domain authentication.
+- Preserve account information for auditing.
+- Support potential account recovery.
+- Review and remove unnecessary security group memberships.
+- Terminate existing sessions where required.
+- Follow organisational data retention and offboarding procedures.
+
+### Outcome
+
+The employee account was successfully disabled.
+
+Removal of Finance security group membership was identified as an additional offboarding action but was not independently verified.
+
+### Evidence
+
+![Employee Account Disabled](screenshots/day-05/12-employee-account-disabled.png)
+
+## Diagnostic Commands
+
+| Command | Purpose |
+|---|---|
+| net accounts /domain | Inspect domain password and lockout policies |
+| gpupdate /force | Refresh Group Policy settings |
+| gpmc.msc | Open Group Policy Management |
+| dsa.msc | Open Active Directory Users and Computers |
+
+## Troubleshooting – VirtualBox Startup Failure
+
+### Symptoms
+
+VirtualBox failed to launch and displayed a missing VCRUNTIME140.dll error.
+
+### Investigation
+
+The error indicated a missing Microsoft Visual C++ runtime dependency on the physical host.
+
+### Recommended Resolution
+
+- Install or repair the official Microsoft Visual C++ Redistributable.
+- Restart the host computer if required.
+- Verify VirtualBox functionality.
+- Avoid downloading individual DLL files from untrusted websites.
+
+### Outcome
+
+VirtualBox functionality was restored, and the existing lab environment remained accessible.
+
+The precise cause of the missing runtime file and the exact recovery action were not independently verified.
+
+## Skills Demonstrated
+
+- Level 1 IT Support operations
+- Service Desk incident management
+- Active Directory user administration
+- Password reset and recovery
+- Account lockout troubleshooting
+- Account unlocking
+- Group Policy configuration
+- Employee onboarding and offboarding
+- Identity and access management
+- Security group administration
+- Application dependency troubleshooting
+- Technical documentation
+
+## Known Limitations
+
+- Support tickets and employee identities are simulated.
+- Employee identity verification was assumed for training purposes.
+- Manual unlocking could not be independently distinguished from automatic lockout expiry.
+- Offboarding group membership removal was not independently verified.
+- Existing session termination was not tested.
+- Shared folder access permissions will be implemented in a later lab stage.
+
+## Outcome
+
+Successfully demonstrated common Level 1 IT Support responsibilities within a simulated enterprise Active Directory environment.
+
+Completed practical exercises involving password resets, account lockout policies, authentication troubleshooting, account recovery, employee onboarding and account disabling.
+
+Documented simulated support tickets with troubleshooting procedures, resolutions and implementation evidence.
+
+**Day 5 Status: Completed**
+
+---
