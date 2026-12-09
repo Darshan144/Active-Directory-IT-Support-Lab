@@ -815,3 +815,289 @@ Documented simulated support tickets with troubleshooting procedures, resolution
 **Day 5 Status: Completed**
 
 ---
+---
+
+# Day 6 – Group Policy Management and Enforcement
+
+## Objective
+
+Develop practical Windows system administration and IT Support skills by configuring, deploying, verifying and troubleshooting Group Policy Objects (GPOs) within an enterprise Active Directory environment.
+
+## Environment Configuration
+
+| Component | Configuration |
+|---|---|
+| Domain Controller | TECHCORP-DC01 |
+| Client Workstation | TECHCORP-PC01 |
+| Server OS | Windows Server 2022 |
+| Client OS | Windows 11 Pro |
+| Active Directory Domain | ad.techcorp.test |
+| Target Organisational Unit | TechCorp/IT |
+| Test Employee | Tim David |
+| GPO Name | GPO_IT_User_Restrictions |
+| Management Tool | Group Policy Management |
+
+## Tasks Completed
+
+- Created a dedicated Group Policy Object.
+- Linked the GPO to the IT organisational unit.
+- Configured user-based Control Panel restrictions.
+- Configured password-protected screen saver policies.
+- Refreshed Group Policy on the client workstation.
+- Verified applied Group Policies.
+- Tested Control Panel access restrictions.
+- Tested automatic screen locking.
+- Troubleshot an unresponsive virtual machine.
+- Documented implementation evidence.
+
+## Corporate Security Requirements
+
+TechCorp management requested the following simulated security controls:
+
+1. Restrict employee access to Control Panel and Windows Settings.
+2. Automatically secure inactive employee sessions after five minutes.
+3. Limit the initial policy deployment to the IT organisational unit.
+4. Avoid unnecessary changes to the Default Domain Policy.
+
+## Group Policy Object Creation
+
+Created the following Group Policy Object using Group Policy Management:
+
+    GPO_IT_User_Restrictions
+
+### GPO Configuration
+
+| Setting | Value |
+|---|---|
+| Linked OU | TechCorp/IT |
+| Link Enabled | Yes |
+| GPO Status | Enabled |
+| Enforced | No |
+| Configuration Type | User Configuration |
+
+The policy was linked to the IT OU rather than the entire domain to limit the impact of the test configuration.
+
+## Policy 1 – Control Panel Restrictions
+
+### Purpose
+
+Prevent targeted employees from accessing Control Panel and Windows Settings.
+
+### Policy Location
+
+User Configuration
+→ Policies
+→ Administrative Templates
+→ Control Panel
+
+### Configuration
+
+| Policy | State |
+|---|---|
+| Prohibit access to Control Panel and PC settings | Enabled |
+
+### Verification
+
+The policy was tested on TECHCORP-PC01 while signed in as Tim David.
+
+The following command was executed:
+
+    control
+
+Windows displayed the following restriction message:
+
+"This operation has been cancelled due to restrictions in effect on this computer. Please contact your system administrator."
+
+### Result
+
+Control Panel access was successfully blocked, confirming policy enforcement on the client workstation.
+
+## Policy 2 – Automatic Screen Locking
+
+### Purpose
+
+Reduce the risk of unauthorised access to unattended employee workstations.
+
+### Policy Location
+
+User Configuration
+→ Policies
+→ Administrative Templates
+→ Control Panel
+→ Personalization
+
+### Intended Configuration
+
+| Policy | Configuration |
+|---|---|
+| Enable screen saver | Enabled |
+| Password protect the screen saver | Enabled |
+| Screen saver timeout | Enabled – 300 seconds |
+| Force specific screen saver | Enabled – scrnsave.scr |
+
+The blank Windows screen saver and five-minute inactivity timeout were selected for this lab exercise.
+
+All four policy settings were confirmed as enabled in Group Policy Management Editor.
+
+### Verification
+
+- Left the employee workstation inactive.
+- Encountered an unresponsive virtual machine during the initial test.
+- Recovered the workstation through a controlled restart.
+- Repeated the screen locking test.
+- Observed the Windows lock screen.
+
+### Result
+
+The Windows lock screen was observed following the recovery and retest.
+
+The screenshot confirms the lock screen was displayed, but the exact inactivity duration and password requirement were not independently verified.
+
+## Group Policy Application and Verification
+
+The following commands were used on the Windows 11 client workstation:
+
+    gpupdate /force
+
+    gpresult /r /scope user
+
+### Verification Results
+
+| Component | Result |
+|---|---|
+| Target User | Tim David |
+| User OU | TechCorp/IT |
+| Domain | TECHCORP |
+| Policy Source | TECHCORP-DC01.ad.techcorp.test |
+| Applied GPO | GPO_IT_User_Restrictions |
+| Local Group Policy | Not Applied – Empty |
+| Control Panel Restriction | Successfully Verified |
+
+The gpresult output confirmed that the newly created GPO was successfully applied to the intended employee account.
+
+## Group Policy Scope
+
+The GPO was linked to the IT organisational unit.
+
+Expected policy scope:
+
+| Department | Targeted by This GPO |
+|---|---|
+| IT | Yes |
+| Finance | No |
+| HR | No |
+| Sales | No |
+| Security | No |
+
+The policy targets user accounts according to their organisational unit location, subject to applicable security filtering and policy processing rules.
+
+Membership in SG_IT alone does not determine whether this GPO applies.
+
+Other department accounts were not tested.
+
+## Troubleshooting – VirtualBox Client Freeze
+
+### Issue Description
+
+TECHCORP-PC01 became unresponsive during the automatic screen locking test.
+
+### Symptoms
+
+- Windows desktop remained visible.
+- Mouse and keyboard interaction became unresponsive.
+- The virtual machine did not recover following the attempted keyboard intervention.
+
+### Troubleshooting Procedure
+
+1. Attempted to restore keyboard and mouse responsiveness.
+2. Attempted to access the Windows security screen.
+3. Identified that the workstation remained unresponsive.
+4. Powered off the affected client virtual machine.
+5. Restarted TECHCORP-PC01.
+6. Repeated the screen locking test.
+7. Observed the Windows lock screen.
+
+### Resolution
+
+The client virtual machine was restarted, allowing the lab exercise to continue.
+
+### Root Cause
+
+The precise cause of the virtual machine freeze was not established.
+
+A relationship between the screen saver configuration and the virtual machine freeze could not be confirmed.
+
+No additional Group Policy changes were required during recovery.
+
+## Diagnostic Commands
+
+| Command | Purpose |
+|---|---|
+| gpmc.msc | Open Group Policy Management |
+| gpupdate /force | Refresh Group Policy settings |
+| gpresult /r /scope user | Display applied user Group Policies |
+| control | Test Control Panel accessibility |
+
+## Implementation Evidence
+
+### Group Policy Creation
+
+![Group Policy Creation](screenshots/day-06/01-group-policy-creation.png)
+
+### Control Panel Restriction Configuration
+
+![Control Panel Restriction](screenshots/day-06/02-control-panel-restriction.png)
+
+### Automatic Screen Lock Configuration
+
+![Automatic Screen Lock Policy](screenshots/day-06/03-automatic-screen-lock-policy.png)
+
+### Group Policy Verification
+
+![Group Policy Verification](screenshots/day-06/04-group-policy-verification.png)
+
+### Control Panel Access Denied
+
+![Control Panel Access Denied](screenshots/day-06/05-control-panel-access-denied.png)
+
+### Windows Lock Screen Verification
+
+![Automatic Screen Lock Verification](screenshots/day-06/06-automatic-screen-lock-verification.png)
+
+## Skills Demonstrated
+
+- Group Policy Management
+- Group Policy Object creation and deployment
+- Organisational unit-based policy targeting
+- User Configuration administration
+- Windows endpoint security configuration
+- Centralised access restrictions
+- Password-protected screen saver configuration
+- Group Policy troubleshooting
+- Command-line policy diagnostics
+- Virtual machine troubleshooting
+- Technical documentation
+
+## Known Limitations
+
+- The IT OU was selected as a controlled test environment.
+- Policy behaviour was tested using Tim David's account.
+- Policy isolation across other departments was not independently tested.
+- The exact five-minute screen lock duration was not independently verified.
+- Password authentication following automatic screen locking was not independently verified.
+- The root cause of the virtual machine freeze remains unknown.
+- Control Panel restrictions do not replace administrative privilege management.
+
+## Outcome
+
+Successfully created and deployed a dedicated Group Policy Object within a simulated enterprise Active Directory environment.
+
+Verified Group Policy application and Control Panel access restrictions on a domain-joined Windows 11 workstation.
+
+Configured automatic screen locking policies, observed the Windows lock screen and documented the limitations encountered during testing.
+
+Demonstrated practical Group Policy administration, endpoint security configuration and troubleshooting skills relevant to IT Support and Service Desk roles.
+
+**Day 6 Status: Completed**
+
+---
