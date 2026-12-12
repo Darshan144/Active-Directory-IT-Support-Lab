@@ -1101,3 +1101,186 @@ Demonstrated practical Group Policy administration, endpoint security configurat
 **Day 6 Status: Completed**
 
 ---
+---
+
+## Day 7 – Shared Folders, NTFS Permissions and Network Drive Mapping
+
+### Objective
+
+Implement secure departmental file sharing using Windows Server 2022, Active Directory security groups, SMB share permissions and NTFS permissions. Validate authorised and unauthorised access from a domain-joined Windows 11 workstation.
+
+### Environment Configuration
+
+| Component | Configuration |
+|---|---|
+| Domain Controller | TECHCORP-DC01 |
+| Client Workstation | TECHCORP-PC01 |
+| Domain | ad.techcorp.test |
+| Server IP Address | 192.168.100.10 |
+| Client IP Address | 192.168.100.20 |
+| Server OS | Windows Server 2022 |
+| Client OS | Windows 11 Pro |
+| Shared Folder Location | C:\Techcorp_Shares |
+| File Sharing Protocol | SMB |
+| Test User | Tim David |
+| Mapped Network Drive | I: |
+
+### 1. Departmental Folder Creation
+
+Created a central directory on Windows Server to organise departmental resources.
+
+```text
+C:\Techcorp_Shares
+├── Finance
+├── HR
+├── IT
+├── Sales
+└── Security
+```
+
+Each department was assigned a separate folder to support controlled access to organisational resources.
+
+### 2. Share Permission Configuration
+
+Configured departmental network shares using Advanced Sharing.
+
+The intended permission configuration included:
+
+- Removed the default Everyone permission.
+- Assigned Change and Read permissions to departmental security groups.
+- Retained Full Control for Administrators.
+- Avoided unnecessary explicit Deny permissions.
+
+### 3. NTFS Permission Configuration
+
+Configured folder-level access control using Advanced Security Settings.
+
+- Disabled permission inheritance.
+- Converted inherited permissions into explicit permissions.
+- Removed unnecessary Users and CREATOR OWNER entries.
+- Retained SYSTEM and Administrators with Full Control.
+- Assigned Modify permissions to departmental security groups.
+- Applied permissions to folders, subfolders and files.
+
+### Departmental Permission Matrix
+
+| Department | Security Group | Intended Share Permissions | NTFS Permissions |
+|---|---|---|---|
+| IT | SG_IT | Change and Read | Modify |
+| Finance | SG_Finance | Change and Read | Modify |
+| HR | SG_HR | Change and Read | Modify |
+| Sales | SG_Sales | Change and Read | Modify |
+| Security | SG_Security | Change and Read | Modify |
+
+This configuration supports group-based access control and the principle of least privilege.
+
+### 4. Network Drive Mapping
+
+Successfully mapped the IT departmental shared folder on the domain-joined Windows 11 workstation.
+
+- **Network Path:** `\\TECHCORP-DC01\IT`
+- **Drive Letter:** I:
+- **Authentication:** Existing domain user credentials
+- **Reconnect at Sign-in:** Enabled as instructed
+
+The mapped network drive was successfully displayed under Network Locations in File Explorer.
+
+### 5. Authorised Access Testing
+
+**Scenario:** An IT employee requires access to departmental files.
+
+**Test User:** Tim David
+
+**Procedure:**
+
+1. Accessed the mapped IT network drive.
+2. Created a text document named `IT_Access_Test.txt`.
+3. Entered test content into the document.
+4. Saved the document successfully.
+5. Verified the file was present on the network drive.
+
+**Result:** Successful.
+
+The test demonstrated effective file creation and write access through the combined share and NTFS permissions.
+
+### 6. Unauthorised Access Testing
+
+**Scenario:** An IT employee attempts to access Finance departmental resources.
+
+**Network Path:** `\\TECHCORP-DC01\Finance`
+
+**Observed Error:**
+
+> Windows cannot access \\TECHCORP-DC01\Finance.
+> You do not have permission to access this folder.
+
+**Result:** Access denied as expected.
+
+This demonstrated departmental access isolation and effective access restrictions.
+
+### Access Testing Summary
+
+| Test | Expected Result | Actual Result | Status |
+|---|---|---|---|
+| Map IT network drive | Allowed | Allowed | Passed |
+| Access IT shared folder | Allowed | Allowed | Passed |
+| Create text document | Allowed | Allowed | Passed |
+| Save file contents | Allowed | Allowed | Passed |
+| Access Finance shared folder | Denied | Denied | Passed |
+
+### 7. Security Concepts Implemented
+
+- Principle of least privilege
+- Group-based access control
+- Departmental resource isolation
+- NTFS access control lists
+- Permission inheritance management
+- SMB share permissions
+- Domain-based authentication
+
+When accessing files over a network, effective access is determined by the combination of share and NTFS permissions. Both permission layers must allow the requested operation.
+
+### 8. Implementation Evidence
+
+| Screenshot | Description |
+|---|---|
+| [01 – Departmental Folder Creation](screenshots/day-07/01-departmental-folder-creation.png) | Creation of five departmental folders |
+| [02 – IT Share Permissions](screenshots/day-07/02-it-share-permissions.png) | Group-based share permission configuration |
+| [03 – IT NTFS Permissions](screenshots/day-07/03-it-ntfs-permissions.png) | IT folder access control |
+| [04 – Finance NTFS Permissions](screenshots/day-07/04-finance-ntfs-permissions.png) | Finance folder access control |
+| [05 – HR NTFS Permissions](screenshots/day-07/05-hr-ntfs-permissions.png) | HR folder access control |
+| [06 – Sales NTFS Permissions](screenshots/day-07/06-sales-ntfs-permissions.png) | Sales folder access control |
+| [07 – Security NTFS Permissions](screenshots/day-07/07-security-ntfs-permissions.png) | Security folder access control |
+| [08 – Network Drive Mapping](screenshots/day-07/08-it-network-drive-mapping.png) | Successfully mapped IT network drive |
+| [09 – Authorised File Access](screenshots/day-07/09-authorised-file-access.png) | Successful file creation and write access |
+| [10 – Unauthorised Access Denied](screenshots/day-07/10-unauthorised-access-denied.png) | Restricted access to the Finance folder |
+
+### 9. Skills Demonstrated
+
+- Windows Server file sharing administration
+- Active Directory security group management
+- SMB and NTFS permission configuration
+- Network drive mapping
+- Access control verification
+- File permission troubleshooting
+- Enterprise IT support operations
+- Technical documentation
+
+### 10. Known Limitations
+
+- Client-side access testing was limited to successful IT access and denied Finance access.
+- Individual employee access across all departments was not tested.
+- Network drive mapping was performed manually rather than through Group Policy.
+- Individual share permission entries for every department were not independently verified.
+- The test user identity was assumed from the existing login session.
+- File sharing was hosted on the domain controller for home-lab purposes. Production environments typically use a separate file server.
+
+### Outcome
+
+Successfully implemented departmental file sharing and demonstrated secure access to network resources within an Active Directory environment.
+
+Validated authorised file creation and write access while preventing unauthorised access to another department's shared resources.
+
+**Day 7 Status: Completed.**
+
+---
