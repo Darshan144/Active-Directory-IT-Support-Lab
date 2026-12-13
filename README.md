@@ -1284,3 +1284,533 @@ Validated authorised file creation and write access while preventing unauthorise
 **Day 7 Status: Completed.**
 
 ---
+---
+
+## Day 8 – Real-World IT Service Desk Incident Simulation
+
+### Objective
+
+Simulate real-world Level 1 IT Service Desk incidents within an enterprise Active Directory environment. Apply structured troubleshooting methodologies, identify root causes, implement appropriate resolutions, verify service restoration and document incident outcomes.
+
+### Environment Configuration
+
+| Component | Configuration |
+|---|---|
+| Organisation | TechCorp (Simulated Enterprise) |
+| Domain Controller | TECHCORP-DC01 |
+| Client Workstation | TECHCORP-PC01 |
+| Domain | ad.techcorp.test |
+| Server OS | Windows Server 2022 |
+| Client OS | Windows 11 Pro |
+| Domain Controller IP | 192.168.100.10 |
+| Client IP | 192.168.100.20 |
+| Employee | Tim David |
+| Department | IT |
+| Support Analyst | Darshan Vasudeva Reddy |
+| Support Level | Level 1 IT Support |
+
+### Service Desk Incident Management Workflow
+
+The following structured workflow was followed during the incident simulations:
+
+1. Receive and categorise the incident.
+2. Gather employee and system information.
+3. Verify employee identity where required.
+4. Investigate and diagnose the issue.
+5. Identify the root cause.
+6. Implement an appropriate resolution.
+7. Verify service restoration.
+8. Document and close the incident.
+
+---
+
+### Ticket 1 – Forgotten Password
+
+| Field | Details |
+|---|---|
+| Ticket ID | INC-0001 |
+| Category | Account and Authentication |
+| Priority | P3 – Medium |
+| Reported By | Tim David |
+| Affected Device | TECHCORP-PC01 |
+| Status | Closed |
+
+#### Incident Description
+
+The employee reported being unable to sign in to the workstation due to a forgotten password.
+
+#### Investigation
+
+- Collected employee and account information.
+- Discussed secure identity verification procedures.
+- Located the employee account in Active Directory Users and Computers.
+- Reviewed account properties and account expiration.
+- Checked for indications of account lockout.
+
+#### Root Cause
+
+Forgotten employee password, as defined in the simulated incident.
+
+#### Resolution
+
+- Performed an administrative password reset.
+- Assigned a temporary password.
+- Required the employee to change the password at the next logon.
+- Verified successful access to the Windows workstation.
+
+#### Security Considerations
+
+- Employee identity must be verified before resetting credentials.
+- Existing passwords must never be requested.
+- Temporary credentials must be delivered through an approved secure channel.
+- Passwords must not be included in incident documentation.
+
+#### Verification
+
+The employee successfully accessed the Windows 11 desktop.
+
+#### Evidence
+
+- [Account Diagnosis](screenshots/day-08/01-password-reset-account-diagnosis.png)
+- [Successful Employee Login](screenshots/day-08/02-password-reset-login-success.png)
+
+**Incident Status: Resolved and Closed**
+
+---
+
+### Ticket 2 – Active Directory Account Lockout
+
+| Field | Details |
+|---|---|
+| Ticket ID | INC-0002 |
+| Category | Account Lockout |
+| Priority | P3 – Medium |
+| Reported By | Tim David |
+| Affected Device | TECHCORP-PC01 |
+| Status | Closed |
+
+#### Incident Description
+
+The employee entered an incorrect password multiple times, triggering the configured domain account lockout policy.
+
+#### Observed Error
+
+> The referenced account is currently locked out and may not be logged on to.
+
+#### Investigation
+
+- Reproduced the account lockout incident.
+- Located the employee account in Active Directory.
+- Reviewed the Account tab.
+- Confirmed that the account was locked out on the domain controller.
+- Considered accidental authentication failures and potential credential compromise.
+
+#### Root Cause
+
+Repeated incorrect password attempts triggered the domain account lockout threshold of five invalid attempts.
+
+#### Resolution
+
+- Selected the Unlock account option in Active Directory.
+- Applied the account changes.
+- Retained the employee's existing password.
+- Verified successful workstation access.
+
+A password reset was not required because the employee remembered the correct password and the simulated scenario did not indicate credential compromise.
+
+#### Security Considerations
+
+Unexpected or repeated account lockouts may indicate:
+
+- Password guessing attempts.
+- Outdated stored credentials.
+- Misconfigured applications or services.
+- Potential malicious authentication activity.
+
+Suspicious incidents should be investigated and escalated according to organisational security procedures.
+
+#### Verification
+
+The employee successfully accessed the Windows workstation following the account unlock procedure.
+
+#### Evidence
+
+- [Account Lockout Incident](screenshots/day-08/03-account-lockout-incident.png)
+- [Account Unlock Configuration](screenshots/day-08/04-account-unlock-resolution.png)
+- [Successful Login After Unlock](screenshots/day-08/05-account-unlock-login-success.png)
+
+**Incident Status: Resolved and Closed**
+
+---
+
+### Ticket 3 – Network Connectivity and DNS Troubleshooting
+
+| Field | Details |
+|---|---|
+| Ticket ID | INC-0003 |
+| Category | Network and DNS |
+| Priority | P3 – Medium |
+| Reported By | Tim David |
+| Affected Device | TECHCORP-PC01 |
+| Status | Closed |
+
+#### Incident Description
+
+The employee reported being unable to access network resources using the server hostname.
+
+An incorrect DNS server address was deliberately configured on the client workstation to simulate a DNS resolution failure.
+
+#### Fault Configuration
+
+| Parameter | Value |
+|---|---|
+| Client IP Address | 192.168.100.20 |
+| Subnet Mask | 255.255.255.0 |
+| Incorrect DNS Server | 192.168.100.99 |
+| Correct DNS Server | 192.168.100.10 |
+
+#### Diagnostic Commands
+
+```cmd
+ipconfig /all
+ping 192.168.100.10
+nslookup techcorp-dc01.ad.techcorp.test
+```
+
+#### Investigation Results
+
+| Diagnostic Test | Result |
+|---|---|
+| Domain controller IP connectivity | Successful |
+| ICMP packets sent | 4 |
+| ICMP packets received | 4 |
+| Packet loss | 0% |
+| Average response time | 1 ms |
+| DNS server response | Timed out |
+| Hostname resolution | Failed |
+
+The successful IP connectivity test demonstrated that the workstation could communicate with the domain controller, while the failed DNS lookup indicated a name resolution issue.
+
+#### Additional Troubleshooting Observation
+
+The standard domain employee account was prevented from accessing network adapter settings by the Group Policy restrictions implemented on Day 6.
+
+An authorised local administrator account was used to perform the required network configuration changes without weakening the existing Group Policy.
+
+#### Root Cause
+
+Incorrect DNS server configuration on the client workstation.
+
+#### Resolution
+
+- Accessed network adapter settings using the authorised local administrator account.
+- Restored the preferred DNS server to 192.168.100.10.
+- Repeated DNS resolution and connectivity tests.
+
+#### Verification Commands
+
+```cmd
+ipconfig /flushdns
+nslookup techcorp-dc01.ad.techcorp.test
+ping techcorp-dc01.ad.techcorp.test
+```
+
+#### Before and After Comparison
+
+| Test | Before Resolution | After Resolution |
+|---|---|---|
+| DNS Server | 192.168.100.99 | 192.168.100.10 |
+| IP Connectivity | Successful | Successful |
+| DNS Resolution | Failed | Successful |
+| Hostname Ping | Not tested | Successful |
+| Packet Loss | 0% | 0% |
+
+The corrected hostname ping resolved to 192.168.100.10 and returned four successful replies.
+
+#### Evidence
+
+- [Network and DNS Diagnosis](screenshots/day-08/06-network-dns-diagnosis.png)
+- [Successful DNS Resolution](screenshots/day-08/07-network-dns-resolution-success.png)
+
+**Incident Status: Resolved and Closed**
+
+---
+
+### Ticket 4 – Departmental Shared Folder Access Denied
+
+| Field | Details |
+|---|---|
+| Ticket ID | INC-0004 |
+| Category | File Access and Permissions |
+| Priority | P3 – Medium |
+| Reported By | Tim David |
+| Affected Resource | IT Departmental Share |
+| Status | Closed |
+
+#### Incident Description
+
+The employee reported being unable to access the IT departmental shared folder.
+
+#### Affected Network Resource
+
+```text
+\\TECHCORP-DC01\IT
+```
+
+#### Incident Simulation
+
+Removed the employee from the SG_IT Active Directory security group to simulate a departmental access permission issue.
+
+#### Unexpected Behaviour
+
+The employee initially retained access to the IT shared folder despite being removed from the security group.
+
+This required additional investigation into Windows access tokens and domain authentication.
+
+#### Diagnostic Commands
+
+```cmd
+whoami
+whoami /groups
+nltest /dsgetdc:ad.techcorp.test /force
+whoami /groups | findstr /i "SG_IT"
+```
+
+#### Investigation Results
+
+| Investigation | Result |
+|---|---|
+| Direct SG_IT membership in Active Directory | Removed |
+| Initial Windows access token | SG_IT still present |
+| Domain controller discovery | Successful |
+| Access before workstation restart | Allowed |
+| Access after workstation restart | Denied |
+
+The investigation identified a discrepancy between Active Directory group membership and the employee's existing Windows access token.
+
+Restarting the workstation resulted in the expected access-denied behaviour.
+
+#### Observed Error
+
+> Windows cannot access \\TECHCORP-DC01\IT. You do not have permission to access this resource.
+
+#### Root Cause
+
+Missing departmental security group membership.
+
+Stale authentication information was identified as a likely explanation for the delayed enforcement of the membership change, although the precise underlying cause was not independently established.
+
+#### Resolution
+
+- Restored the employee's SG_IT security group membership.
+- Refreshed the workstation authentication session.
+- Accessed the departmental network share.
+- Verified that the existing IT_Access_Test document was visible.
+
+No changes were made to the existing SMB share permissions, NTFS permissions or Group Policy restrictions.
+
+#### Verification
+
+The employee regained access to the IT departmental shared folder.
+
+#### Security Considerations
+
+- Verify that the employee is authorised to access the requested resource.
+- Review Active Directory group membership before modifying folder permissions.
+- Avoid granting unnecessary direct permissions.
+- Understand the relationship between security groups and Windows access tokens.
+- Refresh authentication sessions when required.
+- Maintain the principle of least privilege.
+
+#### Evidence
+
+- [Shared Folder Access Denied](screenshots/day-08/08-shared-drive-access-denied.png)
+- [Security Group Membership Restored](screenshots/day-08/09-security-group-membership-restored.png)
+- [Shared Folder Access Restored](screenshots/day-08/10-shared-drive-access-restored.png)
+
+**Incident Status: Resolved and Closed**
+
+---
+
+### Incident Management Summary
+
+| Ticket ID | Incident | Resolution | Status |
+|---|---|---|---|
+| INC-0001 | Forgotten password | Administrative password reset | Closed |
+| INC-0002 | Account lockout | Active Directory account unlock | Closed |
+| INC-0003 | DNS resolution failure | Corrected client DNS configuration | Closed |
+| INC-0004 | Shared folder access denied | Restored security group membership | Closed |
+
+**Total Simulated Incidents:** 4
+
+**Successfully Resolved:** 4
+
+**Resolution Rate:** 100% within the simulated lab scenarios
+
+### Tools and Commands Practised
+
+| Tool or Command | Purpose |
+|---|---|
+| Active Directory Users and Computers | Account and security group management |
+| dsa.msc | Launch Active Directory Users and Computers |
+| ncpa.cpl | Network adapter configuration |
+| ipconfig /all | Review network configuration |
+| ipconfig /flushdns | Clear local DNS resolver cache |
+| ping | Test IP and hostname connectivity |
+| nslookup | Diagnose DNS resolution |
+| whoami | Identify the current user |
+| whoami /groups | Review Windows access token group membership |
+| nltest | Discover the domain controller |
+| findstr | Filter command output |
+| File Explorer | Verify network resource access |
+
+### Windows Security Event IDs Reviewed
+
+| Event ID | Description |
+|---|---|
+| 4624 | Successful logon |
+| 4625 | Failed logon |
+| 4724 | Attempt to reset an account password |
+| 4740 | User account locked out |
+| 4767 | User account unlocked |
+
+These event IDs were reviewed as additional troubleshooting knowledge. Event log investigation was not performed as part of the four incident simulations.
+
+### Skills Demonstrated
+
+- Level 1 IT Service Desk troubleshooting
+- Incident categorisation and prioritisation
+- Structured root cause analysis
+- Active Directory user administration
+- Password reset and account recovery
+- Account lockout troubleshooting
+- Windows network configuration
+- DNS troubleshooting
+- Security group administration
+- Windows access token investigation
+- Network shared folder troubleshooting
+- Group Policy awareness
+- Least privilege implementation
+- Service restoration verification
+- Technical incident documentation
+
+### Known Limitations
+
+- All incidents were simulated within an isolated home-lab environment.
+- Employee identity verification and business authorisation were simulated.
+- Incident records were documented in GitHub rather than a dedicated ITSM platform.
+- Some intermediate actions, including the password reset, mandatory password change and DNS cache flush, were not independently captured in screenshots.
+- Successful desktop access was verified, but credential entry was not recorded.
+- DNS returned additional NAT and IPv6 address records alongside the internal domain controller address. These records may require further investigation in a production environment.
+- The precise cause of the stale group membership after the initial sign-out and sign-in was not conclusively established.
+- Shared folder restoration was verified through directory access and file visibility rather than a separate file modification test.
+- Incident priorities were assigned for simulation purposes and were not based on an organisational SLA.
+
+### Outcome
+
+Successfully completed four simulated IT Service Desk incidents covering authentication, account lockouts, DNS resolution and departmental resource access.
+
+Demonstrated structured troubleshooting, security-aware decision-making, root cause analysis, service restoration and professional incident documentation.
+
+**Day 8 Status: Completed**
+
+---
+
+## Final Project Summary
+
+### Active Directory and IT Support Home Lab
+
+This project involved designing, deploying, administering and troubleshooting a simulated enterprise Windows environment using Oracle VirtualBox, Windows Server 2022 and Windows 11 Pro.
+
+The project focused on developing practical skills relevant to entry-level IT Support, Service Desk, Desktop Support and Systems Administration roles.
+
+### Project Completion Status
+
+| Day | Implementation | Status |
+|---|---|---|
+| Day 1 | Windows Server 2022 Installation | Completed |
+| Day 2 | Active Directory Domain Services and DNS | Completed |
+| Day 3 | Organisational Units, Users and Security Groups | Completed |
+| Day 4 | Windows 11 Deployment and Domain Join | Completed |
+| Day 5 | Password Resets and Account Lifecycle Management | Completed |
+| Day 6 | Group Policy Management | Completed |
+| Day 7 | Shared Folders and NTFS Permissions | Completed |
+| Day 8 | Real-World IT Service Desk Incident Simulation | Completed |
+
+### Final Lab Architecture
+
+```text
+                 TechCorp Enterprise Home Lab
+                  Domain: ad.techcorp.test
+
+                  VirtualBox Host Machine
+                            |
+              Internal Network: TechCorp-LAN
+                    192.168.100.0/24
+                            |
+             +--------------+--------------+
+             |                             |
+      TECHCORP-DC01                 TECHCORP-PC01
+      Windows Server 2022           Windows 11 Pro
+      192.168.100.10                192.168.100.20
+             |                             |
+      Active Directory              Domain Authentication
+      DNS Services                  Group Policy Enforcement
+      Group Policy                  Network Drive Access
+      User Management               Client Troubleshooting
+      Security Groups               Employee Workstation
+      SMB File Sharing
+      NTFS Permissions
+```
+
+The domain controller also uses a NAT adapter for external connectivity. The diagram focuses on the internal enterprise lab network.
+
+### Technologies Used
+
+- Oracle VirtualBox
+- Windows Server 2022
+- Windows 11 Pro
+- Active Directory Domain Services
+- Domain Name System (DNS)
+- Group Policy Management
+- SMB File Sharing
+- NTFS Permissions
+- TCP/IP Networking
+- Windows Command Prompt
+- Git and GitHub
+
+### Key Project Achievements
+
+- Deployed a functional Windows Server domain controller.
+- Established an Active Directory forest and domain.
+- Configured internal networking and DNS services.
+- Created departmental organisational units and employee accounts.
+- Implemented security group-based access management.
+- Successfully joined a Windows 11 workstation to the domain.
+- Practised password resets, account unlocks and employee offboarding.
+- Implemented and verified Group Policy restrictions.
+- Configured five departmental shared folders.
+- Implemented SMB and NTFS access controls.
+- Verified authorised and unauthorised resource access.
+- Resolved four simulated Level 1 IT Support incidents.
+- Documented implementation evidence and troubleshooting procedures.
+
+### Project Conclusion
+
+This home lab provided practical experience in enterprise Windows administration, identity and access management, network troubleshooting, endpoint support and IT Service Desk operations.
+
+The project demonstrates the ability to build and maintain an Active Directory environment, investigate technical incidents, implement appropriate resolutions and document outcomes while maintaining security best practices.
+
+### Project Author
+
+**Darshan Vasudeva Reddy**
+
+- Master of Cyber Security – RMIT University
+- CompTIA Security+ Certified
+- GitHub: https://github.com/Darshan144
+
+**Project Status: Completed**
+
+**Lab Completion: 8/8 Days – 100%**
+
+---
