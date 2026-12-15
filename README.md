@@ -503,9 +503,11 @@ The workstation successfully joined the domain. The exact cause of the initial c
 
 ![Windows 11 Desktop](screenshots/04%20%E2%80%93%20Endpoint%20Deployment%20and%20Domain%20Join/05-windows11-desktop.png)
 
-### Static IP Configuration
+#### Initial Incorrect Static IP Configuration
 
 ![Client Static IP Configuration](screenshots/04%20%E2%80%93%20Endpoint%20Deployment%20and%20Domain%20Join/06-client-static-ip-configuration.png)
+
+The screenshot captures the initial incorrect IPv4 address of `198.168.100.20`, which was subsequently corrected to `192.168.100.20` to restore network connectivity and DNS resolution.
 
 ### Network and DNS Verification
 
@@ -578,7 +580,7 @@ Develop practical Level 1 IT Support skills by simulating common employee suppor
 | Active Directory Domain | ad.techcorp.test |
 | Administration Tool | Active Directory Users and Computers |
 | Policy Management Tool | Group Policy Management |
-| Test Employees | Tim David and John Smith |
+| Test Employees | Tim David, Sami Garg and John Smith |
 
 ### Tasks Completed
 
@@ -724,7 +726,7 @@ The account unlocking procedure was demonstrated. However, automatic expiry of t
 | Field | Details |
 |---|---|
 | Ticket ID | REQ-003 |
-| Employee | John Smith |
+| Employee | Sam Garg |
 | Department | Finance |
 | Category | User Provisioning |
 | Priority | Standard |
@@ -742,8 +744,8 @@ The account unlocking procedure was demonstrated. However, automatic expiry of t
 
 | Component | Value |
 |---|---|
-| Employee | John Smith |
-| Username | john.smith |
+| Employee | Sam Garg |
+| Username | Not independently verified |
 | Organisational Unit | TechCorp/Finance |
 | Department Security Group | SG_Finance |
 | Account Type | Standard domain user |
@@ -752,11 +754,13 @@ The account unlocking procedure was demonstrated. However, automatic expiry of t
 
 Demonstrated employee account provisioning and department-based group assignment.
 
-Group membership completion was recorded based on the lab operator's confirmation.
+Group membership was verified through Active Directory Users and Computers, confirming Sami Garg's membership in SG_Finance based on the lab operator's confirmation.
 
 ### Evidence
 
 ![Employee Onboarding](screenshots/05%20%E2%80%93%20Account%20Lifecycle%20Management/10-new-employee-onboarding.png)
+
+![Employee Group Membership Verification](screenshots/05%20%E2%80%93%20Account%20Lifecycle%20Management/11-employee-group-membership.png)
 
 ### Support Ticket #REQ-004 – Employee Offboarding
 

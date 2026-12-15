@@ -50,7 +50,7 @@ Successful deployment was verified by:
 - Confirming the server hostname as `TECHCORP-DC01`.
 - Confirming that the operating system was running in VirtualBox.
 
-Supporting screenshots are available in the `screenshots/day-01/` directory.
+Supporting screenshots are available in the `screenshots/01%20%E2%80%93%20Windows%20Server%20Deployment/` directory.
 
 ## 6. Lessons Learned
 
