@@ -1,29 +1,98 @@
-# Active-Directory-IT-Support-Lab
+# Active Directory & IT Support Home Lab
 
 ## Project Overview
 
-This project documents the design, deployment, administration, and troubleshooting of a simulated corporate IT environment for a fictional company called **TechCorp**.
+This project demonstrates the design, deployment, administration and troubleshooting of a simulated enterprise IT environment for a fictional organisation named **TechCorp**.
 
-The lab is built using Oracle VirtualBox and Windows Server 2022, with the goal of developing practical skills relevant to Level 1 IT Support, Service Desk, Desktop Support, and Junior Systems Administration roles.
+Built using Oracle VirtualBox, Windows Server 2022 and Windows 11 Pro, the lab provides hands-on experience in Active Directory administration, identity and access management, network troubleshooting, Group Policy, file sharing and IT Service Desk operations.
 
-The project is being developed in stages, with technical documentation, screenshots, and troubleshooting records added as each milestone is completed.
+The project consists of eight completed implementation stages, supported by technical documentation, configuration screenshots and simulated incident reports.
+
+**Project Status:** Completed
+
+**Implementation Stages:** 8/8
+
+**Simulated Service Desk Incidents Resolved:** 4/4
+
+*This is an independently developed educational home lab, not a production corporate environment.*
+
+## Table of Contents
+
+- [Lab Architecture](#lab-architecture)
+- [Lab Environment](#lab-environment)
+- [01 – Windows Server Deployment](#01--windows-server-deployment)
+- [02 – Active Directory and DNS](#02--active-directory-and-dns)
+- [03 – Identity and Access Management](#03--identity-and-access-management)
+- [04 – Endpoint Deployment and Domain Join](#04--endpoint-deployment-and-domain-join)
+- [05 – Account Lifecycle Management](#05--account-lifecycle-management)
+- [06 – Group Policy Management](#06--group-policy-management)
+- [07 – File Sharing and NTFS Permissions](#07--file-sharing-and-ntfs-permissions)
+- [08 – IT Service Desk Incident Management](#08--it-service-desk-incident-management)
+- [Final Project Summary](#final-project-summary)
+- [Project Author](#project-author)
+
+---
+
+## Lab Architecture
+
+```text
+                 TechCorp Enterprise Home Lab
+                  Domain: ad.techcorp.test
+
+                  VirtualBox Host Machine
+                            |
+              Internal Network: TechCorp-LAN
+                    192.168.100.0/24
+                            |
+             +--------------+--------------+
+             |                             |
+      TECHCORP-DC01                 TECHCORP-PC01
+      Windows Server 2022           Windows 11 Pro
+      192.168.100.10                192.168.100.20
+             |                             |
+      Active Directory              Domain Authentication
+      DNS Services                  Group Policy Enforcement
+      Group Policy                  Network Drive Access
+      User Management               Client Troubleshooting
+      Security Groups               Employee Workstation
+      SMB File Sharing
+      NTFS Permissions
+```
+
+The domain controller also uses a NAT adapter for external connectivity. The diagram focuses on the internal enterprise lab network.
 
 ## Lab Environment
 
-| Component | Technology |
+| Component | Configuration |
 |---|---|
-| Virtualization | Oracle VirtualBox |
+| Organisation | TechCorp (Simulated Enterprise) |
+| Hypervisor | Oracle VirtualBox |
 | Host Operating System | Windows 11 |
-| Server Operating System | Windows Server 2022 Evaluation |
-| Server Hostname | TECHCORP-DC01 |
+| Server Operating System | Windows Server 2022 Standard Evaluation |
+| Client Operating System | Windows 11 Pro |
+| Domain Controller | TECHCORP-DC01 |
+| Client Workstation | TECHCORP-PC01 |
+| Active Directory Domain | ad.techcorp.test |
+| NetBIOS Name | TECHCORP |
+| Internal Network | TechCorp-LAN |
+| Network Subnet | 192.168.100.0/24 |
+| Subnet Mask | 255.255.255.0 |
+| Domain Controller IP | 192.168.100.10 |
+| Client IP | 192.168.100.20 |
+| Client DNS Server | 192.168.100.10 |
 | Server Memory | 4 GB |
-| Virtual Processors | 2 |
-| Virtual Storage | 50 GB |
-| Initial Network | NAT |
+| Server Virtual Processors | 2 |
+| Server Virtual Storage | 50 GB |
+| Server Network Adapters | NAT and Internal Network |
+| Client Network | Internal Network (NAT disabled) |
+| File Sharing Protocol | SMB |
+| Shared Folder Location | `C:\Techcorp_Shares` |
+| Departments | IT, HR, Finance, Sales and Security |
 
-## Project Progress
+---
+## 01 – Windows Server Deployment
 
-### Phase 1: Windows Server Deployment — Completed
+### Tasks Completed
 
 - Created a Windows Server 2022 virtual machine.
 - Configured virtual hardware and initial networking.
@@ -32,28 +101,7 @@ The project is being developed in stages, with technical documentation, screensh
 - Renamed the server to `TECHCORP-DC01`.
 - Investigated and resolved a VirtualBox boot failure sufficiently to complete installation.
 
-### Phase 2: Network Configuration — Planned
-
-- Configure an isolated virtual network.
-- Assign a static IP address.
-- Validate network connectivity.
-
-### Phase 3: Active Directory & DNS — Planned
-
-- Install Active Directory Domain Services.
-- Configure DNS.
-- Create a new Active Directory domain.
-- Create and manage employee user accounts and security groups.
-
-### Phase 4: IT Support Administration — Planned
-
-- Join a Windows client to the domain.
-- Practise password resets and account administration.
-- Configure Group Policy.
-- Manage shared folders and NTFS permissions.
-- Simulate and document common IT support tickets.
-
-## Troubleshooting Experience
+### Troubleshooting Experience
 
 During the initial deployment, VirtualBox encountered a critical error:
 
@@ -63,7 +111,17 @@ I investigated the VirtualBox diagnostic log, reviewed virtual machine boot sett
 
 The exact underlying cause of the triple fault was not conclusively established.
 
-## Skills Demonstrated
+### Implementation Evidence
+
+- [Windows Server Deployment – Screenshot 01](screenshots/01%20%E2%80%93%20Windows%20Server%20Deployment/Screenshot%202026-11-22%20213918.png)
+- [Windows Server Deployment – Screenshot 02](screenshots/01%20%E2%80%93%20Windows%20Server%20Deployment/VirtualBox_TECHCORP-DC01_22_11_2026_20_58_31.png)
+- [Windows Server Deployment – Screenshot 03](screenshots/01%20%E2%80%93%20Windows%20Server%20Deployment/VirtualBox_TECHCORP-DC01_22_11_2026_21_09_09.png)
+
+### Troubleshooting Documentation
+
+- [VirtualBox Boot Issue – Troubleshooting Report](troubleshooting/virtualbox-boot-issue.md)
+
+### Skills Demonstrated
 
 - Windows Server installation and initial configuration
 - Virtual machine deployment and resource allocation
@@ -72,17 +130,9 @@ The exact underlying cause of the triple fault was not conclusively established.
 - Diagnostic log analysis
 - Technical documentation
 
-## Project Status
-
-**In Progress — Phase 1 completed**
-
-This repository will be updated as additional lab configurations, screenshots, and troubleshooting scenarios are completed.
-
-*This is an independently developed educational home lab, not a production corporate environment.*
-
 ---
 
-## Day 2 – Active Directory and DNS Deployment
+## 02 – Active Directory and DNS
 
 ### Objective
 
@@ -142,18 +192,18 @@ Deploy and configure Active Directory Domain Services (AD DS) and DNS to establi
 
 ### Implementation Evidence
 
-1. [Domain Configuration](screenshots/day-02/01-domain-configuration.png)
-2. [Prerequisite Checks](screenshots/day-02/02-prerequisites-check.png)
-3. [Domain Controller Verification](screenshots/day-02/03-domain-controller.png)
-4. [Active Directory Management](screenshots/day-02/04-active-directory.png)
-5. [DNS Records Configuration](screenshots/day-02/05-dns-records.png)
-6. [DNS Resolution Verification](screenshots/day-02/06-dns-verification.png)
+1. [Domain Configuration](screenshots/02%20%E2%80%93%20Active%20Directory%20and%20DNS/01-domain-configuration.png)
+2. [Prerequisite Checks](screenshots/02%20%E2%80%93%20Active%20Directory%20and%20DNS/02-prerequisites-check.png)
+3. [Domain Controller Verification](screenshots/02%20%E2%80%93%20Active%20Directory%20and%20DNS/03-domain-controller.png)
+4. [Active Directory Management](screenshots/02%20%E2%80%93%20Active%20Directory%20and%20DNS/04-active-directory.png)
+5. [DNS Records Configuration](screenshots/02%20%E2%80%93%20Active%20Directory%20and%20DNS/05-dns-records.png)
+6. [DNS Resolution Verification](screenshots/02%20%E2%80%93%20Active%20Directory%20and%20DNS/06-dns-verification.png)
 
 ### Known Limitations
 
 - The NAT adapter uses DHCP, resulting in a DNS diagnostic warning.
 - Reverse lookup zone creation is complete, but PTR record configuration and reverse resolution verification remain pending.
-- Client-side domain connectivity will be validated in a subsequent lab.
+- Client-side domain connectivity was subsequently validated in Section 04 – Endpoint Deployment and Domain Join.
 
 ### Skills Demonstrated
 
@@ -168,9 +218,10 @@ Deploy and configure Active Directory Domain Services (AD DS) and DNS to establi
 ### Outcome
 
 Successfully deployed the TechCorp Active Directory domain and verified core DNS functionality from the domain controller, establishing the foundation for centralised user management, workstation integration and enterprise IT support operations.
----
 
-## Day 3 – Active Directory User and Group Management
+ ---
+
+## 03 – Identity and Access Management
 
 ### Objective
 
@@ -253,10 +304,10 @@ Directory administration.
 
 ### Implementation Evidence
 
-1. [Organisational Units](screenshots/day-03/01-organisational-units.png)
-2. [Password Policy Error](screenshots/day-03/02-password-policy-error.png)
-3. [Users and Security Groups](screenshots/day-03/03-users-and-security-groups.png)
-4. [Group Membership Verification](screenshots/day-03/04-group-membership-verification.png)
+1. [Organisational Units](screenshots/03%20%E2%80%93%20Identity%20and%20Access%20Management/01-organisational-units.png)
+2. [Password Policy Error](screenshots/03%20%E2%80%93%20Identity%20and%20Access%20Management/02-password-policy-error.png)
+3. [Users and Security Groups](screenshots/03%20%E2%80%93%20Identity%20and%20Access%20Management/03-users-and-security-groups.png)
+4. [Group Membership Verification](screenshots/03%20%E2%80%93%20Identity%20and%20Access%20Management/04-group-membership-verification.png)
 
 ### Skills Demonstrated
 
@@ -281,17 +332,17 @@ security group administration and membership verification,
 providing a foundation for workstation integration,
 Group Policy management and resource access control.
 
-Client-side authentication and resource permissions will
-be tested in subsequent lab sessions.
+Client-side authentication was validated in Section 04, and security group-based resource permissions were implemented and tested in Section 07.
+
 ---
 
-# Day 4 – Windows 11 Deployment and Active Directory Domain Join
+## 04 – Endpoint Deployment and Domain Join
 
-## Objective
+### Objective
 
 Deploy a Windows 11 Pro workstation, configure network connectivity, join the TechCorp Active Directory domain, and verify successful employee authentication in a simulated corporate IT environment.
 
-## Environment Configuration
+### Environment Configuration
 
 | Component | Configuration |
 |---|---|
@@ -309,7 +360,7 @@ Deploy a Windows 11 Pro workstation, configure network connectivity, join the Te
 | Local Administrator | LabAdmin |
 | Test Domain User | TECHCORP\tim.david |
 
-## Tasks Completed
+### Tasks Completed
 
 ### 1. Windows 11 Virtual Machine Deployment
 
@@ -342,7 +393,7 @@ Deploy a Windows 11 Pro workstation, configure network connectivity, join the Te
 - Confirmed workstation registration in Active Directory Users and Computers.
 - Verified the workstation's fully qualified DNS name.
 
-## Troubleshooting and Resolution
+### Troubleshooting and Resolution
 
 ### Issue 1 – Windows 11 Installation Stuck at 75%
 
@@ -418,7 +469,7 @@ Administrator@ad.techcorp.test
 **Result:**
 The workstation successfully joined the domain. The exact cause of the initial credential failure was not independently established.
 
-## Diagnostic Commands
+### Diagnostic Commands
 
 | Command | Purpose |
 |---|---|
@@ -430,53 +481,53 @@ The workstation successfully joined the domain. The exact cause of the initial c
 | ncpa.cpl | Access network adapter settings |
 | sysdm.cpl | Access computer name and domain membership settings |
 
-## Implementation Evidence
+### Implementation Evidence
 
 ### Virtual Machine Configuration
 
-![Windows 11 VM Configuration](screenshots/day-04/01-windows11-vm-configuration.png)
+![Windows 11 VM Configuration](screenshots/04%20%E2%80%93%20Endpoint%20Deployment%20and%20Domain%20Join/01-windows11-vm-configuration.png)
 
 ### Internal Network Configuration
 
-![Internal Network Configuration](screenshots/day-04/02-internal-network-configuration.png)
+![Internal Network Configuration](screenshots/04%20%E2%80%93%20Endpoint%20Deployment%20and%20Domain%20Join/02-internal-network-configuration.png)
 
 ### Windows 11 Pro Selection
 
-![Windows 11 Pro Selection](screenshots/day-04/03-windows11-pro-selection.png)
+![Windows 11 Pro Selection](screenshots/04%20%E2%80%93%20Endpoint%20Deployment%20and%20Domain%20Join/03-windows11-pro-selection.png)
 
 ### Successful Windows Installation
 
-![Windows Installation Success](screenshots/day-04/04-windows11-installation-success.png)
+![Windows Installation Success](screenshots/04%20%E2%80%93%20Endpoint%20Deployment%20and%20Domain%20Join/04-windows11-installation-success.png)
 
 ### Windows 11 Desktop
 
-![Windows 11 Desktop](screenshots/day-04/05-windows11-desktop.png)
+![Windows 11 Desktop](screenshots/04%20%E2%80%93%20Endpoint%20Deployment%20and%20Domain%20Join/05-windows11-desktop.png)
 
 ### Static IP Configuration
 
-![Client Static IP Configuration](screenshots/day-04/06-client-static-ip-configuration.png)
+![Client Static IP Configuration](screenshots/04%20%E2%80%93%20Endpoint%20Deployment%20and%20Domain%20Join/06-client-static-ip-configuration.png)
 
 ### Network and DNS Verification
 
-![Network and DNS Verification](screenshots/day-04/07-network-and-dns-verification.png)
+![Network and DNS Verification](screenshots/04%20%E2%80%93%20Endpoint%20Deployment%20and%20Domain%20Join/07-network-and-dns-verification.png)
 
 ### Successful Domain Join
 
-![Successful Domain Join](screenshots/day-04/08-successful-domain-join.png)
+![Successful Domain Join](screenshots/04%20%E2%80%93%20Endpoint%20Deployment%20and%20Domain%20Join/08-successful-domain-join.png)
 
 ### Employee Login
 
-![Employee Login Success](screenshots/day-04/09-employee-login-success.png)
+![Employee Login Success](screenshots/04%20%E2%80%93%20Endpoint%20Deployment%20and%20Domain%20Join/09-employee-login-success.png)
 
 ### Domain Authentication Verification
 
-![Domain Authentication Verification](screenshots/day-04/10-domain-authentication-verification.png)
+![Domain Authentication Verification](screenshots/04%20%E2%80%93%20Endpoint%20Deployment%20and%20Domain%20Join/10-domain-authentication-verification.png)
 
 ### Active Directory Computer Registration
 
-![Active Directory Computer Registration](screenshots/day-04/11-active-directory-computer-registration.png)
+![Active Directory Computer Registration](screenshots/04%20%E2%80%93%20Endpoint%20Deployment%20and%20Domain%20Join/11-active-directory-computer-registration.png)
 
-## Skills Demonstrated
+### Skills Demonstrated
 
 - Windows 11 deployment and configuration
 - Virtual machine administration
@@ -490,15 +541,15 @@ The workstation successfully joined the domain. The exact cause of the initial c
 - Structured IT incident troubleshooting
 - Technical documentation
 
-## Known Limitations and Pending Maintenance
+### Known Limitations and Pending Maintenance
 
 - The client NAT adapter remains temporarily disabled.
 - Pending Windows updates will be addressed during future maintenance.
 - The underlying cause of the initial installation freeze remains unconfirmed.
 - Domain user identity was verified using whoami; the logon server variable was not separately captured.
-- Group Policy enforcement and shared resource permissions will be implemented in subsequent lab stages.
+- Group Policy enforcement was subsequently implemented in Section 06, and shared resource permissions were configured and tested in Section 07.
 
-## Outcome
+### Outcome
 
 Successfully deployed a Windows 11 Pro workstation and integrated it into the TechCorp Active Directory environment.
 
@@ -506,17 +557,17 @@ Verified network connectivity, DNS resolution, domain controller discovery, doma
 
 The environment is now ready for practical IT Support scenarios, including password resets, account lockouts, Group Policy management and resource access administration.
 
-**Day 4 Status: Completed**
+**Status: Completed**
 
 ---
 
-# Day 5 – IT Support and Service Desk Operations
+## 05 – Account Lifecycle Management
 
-## Objective
+### Objective
 
 Develop practical Level 1 IT Support skills by simulating common employee support requests, managing Active Directory accounts, troubleshooting authentication issues, and documenting incident resolutions.
 
-## Environment Configuration
+### Environment Configuration
 
 | Component | Configuration |
 |---|---|
@@ -529,7 +580,7 @@ Develop practical Level 1 IT Support skills by simulating common employee suppor
 | Policy Management Tool | Group Policy Management |
 | Test Employees | Tim David and John Smith |
 
-## Tasks Completed
+### Tasks Completed
 
 - Employee password reset.
 - Forced password change at next logon.
@@ -541,7 +592,7 @@ Develop practical Level 1 IT Support skills by simulating common employee suppor
 - Employee account disabling.
 - Service Desk incident documentation.
 
-## Support Ticket #INC-001 – Forgotten Password
+### Support Ticket #INC-001 – Forgotten Password
 
 | Field | Details |
 |---|---|
@@ -572,13 +623,13 @@ The password reset and mandatory password change were successfully demonstrated.
 
 ### Evidence
 
-![Password Reset Success](screenshots/day-05/01-password-reset-success.png)
+![Password Reset Success](screenshots/05%20%E2%80%93%20Account%20Lifecycle%20Management/01-password-reset-success.png)
 
-![Password Change Required](screenshots/day-05/02-password-change-required.png)
+![Password Change Required](screenshots/05%20%E2%80%93%20Account%20Lifecycle%20Management/02-password-change-required.png)
 
-![Password Change Success](screenshots/day-05/03-password-change-success.png)
+![Password Change Success](screenshots/05%20%E2%80%93%20Account%20Lifecycle%20Management/03-password-change-success.png)
 
-## Support Ticket #INC-002 – Employee Account Lockout
+### Support Ticket #INC-002 – Employee Account Lockout
 
 | Field | Details |
 |---|---|
@@ -656,19 +707,19 @@ The account unlocking procedure was demonstrated. However, automatic expiry of t
 
 ### Evidence
 
-![Initial Account Lockout Policy](screenshots/day-05/04-account-lockout-policy.png)
+![Initial Account Lockout Policy](screenshots/05%20%E2%80%93%20Account%20Lifecycle%20Management/04-account-lockout-policy.png)
 
-![Account Lockout Policy Configuration](screenshots/day-05/05-account-lockout-policy-configuration.png)
+![Account Lockout Policy Configuration](screenshots/05%20%E2%80%93%20Account%20Lifecycle%20Management/05-account-lockout-policy-configuration.png)
 
-![Account Lockout Policy Verification](screenshots/day-05/06-account-lockout-policy-verification.png)
+![Account Lockout Policy Verification](screenshots/05%20%E2%80%93%20Account%20Lifecycle%20Management/06-account-lockout-policy-verification.png)
 
-![Employee Account Locked](screenshots/day-05/07-employee-account-locked.png)
+![Employee Account Locked](screenshots/05%20%E2%80%93%20Account%20Lifecycle%20Management/07-employee-account-locked.png)
 
-![Active Directory Lockout Confirmation](screenshots/day-05/08-account-lockout-confirmation.png)
+![Active Directory Lockout Confirmation](screenshots/05%20%E2%80%93%20Account%20Lifecycle%20Management/08-account-lockout-confirmation.png)
 
-![Employee Access Restored](screenshots/day-05/09-account-unlock-success.png)
+![Employee Access Restored](screenshots/05%20%E2%80%93%20Account%20Lifecycle%20Management/09-account-unlock-success.png)
 
-## Support Ticket #REQ-003 – Employee Onboarding
+### Support Ticket #REQ-003 – Employee Onboarding
 
 | Field | Details |
 |---|---|
@@ -705,9 +756,9 @@ Group membership completion was recorded based on the lab operator's confirmatio
 
 ### Evidence
 
-![Employee Onboarding](screenshots/day-05/10-new-employee-onboarding.png)
+![Employee Onboarding](screenshots/05%20%E2%80%93%20Account%20Lifecycle%20Management/10-new-employee-onboarding.png)
 
-## Support Ticket #REQ-004 – Employee Offboarding
+### Support Ticket #REQ-004 – Employee Offboarding
 
 | Field | Details |
 |---|---|
@@ -746,9 +797,9 @@ Removal of Finance security group membership was identified as an additional off
 
 ### Evidence
 
-![Employee Account Disabled](screenshots/day-05/12-employee-account-disabled.png)
+![Employee Account Disabled](screenshots/05%20%E2%80%93%20Account%20Lifecycle%20Management/12-employee-account-disabled.png)
 
-## Diagnostic Commands
+### Diagnostic Commands
 
 | Command | Purpose |
 |---|---|
@@ -757,7 +808,7 @@ Removal of Finance security group membership was identified as an additional off
 | gpmc.msc | Open Group Policy Management |
 | dsa.msc | Open Active Directory Users and Computers |
 
-## Troubleshooting – VirtualBox Startup Failure
+### Troubleshooting – VirtualBox Startup Failure
 
 ### Symptoms
 
@@ -780,7 +831,7 @@ VirtualBox functionality was restored, and the existing lab environment remained
 
 The precise cause of the missing runtime file and the exact recovery action were not independently verified.
 
-## Skills Demonstrated
+### Skills Demonstrated
 
 - Level 1 IT Support operations
 - Service Desk incident management
@@ -795,16 +846,16 @@ The precise cause of the missing runtime file and the exact recovery action were
 - Application dependency troubleshooting
 - Technical documentation
 
-## Known Limitations
+### Known Limitations
 
 - Support tickets and employee identities are simulated.
 - Employee identity verification was assumed for training purposes.
 - Manual unlocking could not be independently distinguished from automatic lockout expiry.
 - Offboarding group membership removal was not independently verified.
 - Existing session termination was not tested.
-- Shared folder access permissions will be implemented in a later lab stage.
+- Shared folder access permissions were subsequently implemented and tested in Section 07 – File Sharing and NTFS Permissions.
 
-## Outcome
+### Outcome
 
 Successfully demonstrated common Level 1 IT Support responsibilities within a simulated enterprise Active Directory environment.
 
@@ -812,18 +863,18 @@ Completed practical exercises involving password resets, account lockout policie
 
 Documented simulated support tickets with troubleshooting procedures, resolutions and implementation evidence.
 
-**Day 5 Status: Completed**
+**Status: Completed**
 
 ---
 ---
 
-# Day 6 – Group Policy Management and Enforcement
+## 06 – Group Policy Management
 
-## Objective
+### Objective
 
 Develop practical Windows system administration and IT Support skills by configuring, deploying, verifying and troubleshooting Group Policy Objects (GPOs) within an enterprise Active Directory environment.
 
-## Environment Configuration
+### Environment Configuration
 
 | Component | Configuration |
 |---|---|
@@ -837,7 +888,7 @@ Develop practical Windows system administration and IT Support skills by configu
 | GPO Name | GPO_IT_User_Restrictions |
 | Management Tool | Group Policy Management |
 
-## Tasks Completed
+### Tasks Completed
 
 - Created a dedicated Group Policy Object.
 - Linked the GPO to the IT organisational unit.
@@ -850,7 +901,7 @@ Develop practical Windows system administration and IT Support skills by configu
 - Troubleshot an unresponsive virtual machine.
 - Documented implementation evidence.
 
-## Corporate Security Requirements
+### Corporate Security Requirements
 
 TechCorp management requested the following simulated security controls:
 
@@ -859,7 +910,7 @@ TechCorp management requested the following simulated security controls:
 3. Limit the initial policy deployment to the IT organisational unit.
 4. Avoid unnecessary changes to the Default Domain Policy.
 
-## Group Policy Object Creation
+### Group Policy Object Creation
 
 Created the following Group Policy Object using Group Policy Management:
 
@@ -877,7 +928,7 @@ Created the following Group Policy Object using Group Policy Management:
 
 The policy was linked to the IT OU rather than the entire domain to limit the impact of the test configuration.
 
-## Policy 1 – Control Panel Restrictions
+### Policy 1 – Control Panel Restrictions
 
 ### Purpose
 
@@ -912,7 +963,7 @@ Windows displayed the following restriction message:
 
 Control Panel access was successfully blocked, confirming policy enforcement on the client workstation.
 
-## Policy 2 – Automatic Screen Locking
+### Policy 2 – Automatic Screen Locking
 
 ### Purpose
 
@@ -953,7 +1004,7 @@ The Windows lock screen was observed following the recovery and retest.
 
 The screenshot confirms the lock screen was displayed, but the exact inactivity duration and password requirement were not independently verified.
 
-## Group Policy Application and Verification
+### Group Policy Application and Verification
 
 The following commands were used on the Windows 11 client workstation:
 
@@ -975,7 +1026,7 @@ The following commands were used on the Windows 11 client workstation:
 
 The gpresult output confirmed that the newly created GPO was successfully applied to the intended employee account.
 
-## Group Policy Scope
+### Group Policy Scope
 
 The GPO was linked to the IT organisational unit.
 
@@ -995,7 +1046,7 @@ Membership in SG_IT alone does not determine whether this GPO applies.
 
 Other department accounts were not tested.
 
-## Troubleshooting – VirtualBox Client Freeze
+### Troubleshooting – VirtualBox Client Freeze
 
 ### Issue Description
 
@@ -1029,7 +1080,7 @@ A relationship between the screen saver configuration and the virtual machine fr
 
 No additional Group Policy changes were required during recovery.
 
-## Diagnostic Commands
+### Diagnostic Commands
 
 | Command | Purpose |
 |---|---|
@@ -1038,33 +1089,33 @@ No additional Group Policy changes were required during recovery.
 | gpresult /r /scope user | Display applied user Group Policies |
 | control | Test Control Panel accessibility |
 
-## Implementation Evidence
+### Implementation Evidence
 
 ### Group Policy Creation
 
-![Group Policy Creation](screenshots/day-06/01-group-policy-creation.png)
+![Group Policy Creation](screenshots/06%20%E2%80%93%20Group%20Policy%20Management/01-group-policy-creation.png)
 
 ### Control Panel Restriction Configuration
 
-![Control Panel Restriction](screenshots/day-06/02-control-panel-restriction.png)
+![Control Panel Restriction](screenshots/06%20%E2%80%93%20Group%20Policy%20Management/02-control-panel-restriction.png)
 
 ### Automatic Screen Lock Configuration
 
-![Automatic Screen Lock Policy](screenshots/day-06/03-automatic-screen-lock-policy.png)
+![Automatic Screen Lock Policy](screenshots/06%20%E2%80%93%20Group%20Policy%20Management/03-automatic-screen-lock-policy.png)
 
 ### Group Policy Verification
 
-![Group Policy Verification](screenshots/day-06/04-group-policy-verification.png)
+![Group Policy Verification](screenshots/06%20%E2%80%93%20Group%20Policy%20Management/04-group-policy-verification.png)
 
 ### Control Panel Access Denied
 
-![Control Panel Access Denied](screenshots/day-06/05-control-panel-access-denied.png)
+![Control Panel Access Denied](screenshots/06%20%E2%80%93%20Group%20Policy%20Management/05-control-panel-access-denied.png)
 
 ### Windows Lock Screen Verification
 
-![Automatic Screen Lock Verification](screenshots/day-06/06-automatic-screen-lock-verification.png)
+![Automatic Screen Lock Verification](screenshots/06%20%E2%80%93%20Group%20Policy%20Management/06-automatic-screen-lock-verification.png)
 
-## Skills Demonstrated
+### Skills Demonstrated
 
 - Group Policy Management
 - Group Policy Object creation and deployment
@@ -1078,7 +1129,7 @@ No additional Group Policy changes were required during recovery.
 - Virtual machine troubleshooting
 - Technical documentation
 
-## Known Limitations
+### Known Limitations
 
 - The IT OU was selected as a controlled test environment.
 - Policy behaviour was tested using Tim David's account.
@@ -1088,7 +1139,7 @@ No additional Group Policy changes were required during recovery.
 - The root cause of the virtual machine freeze remains unknown.
 - Control Panel restrictions do not replace administrative privilege management.
 
-## Outcome
+### Outcome
 
 Successfully created and deployed a dedicated Group Policy Object within a simulated enterprise Active Directory environment.
 
@@ -1098,13 +1149,12 @@ Configured automatic screen locking policies, observed the Windows lock screen a
 
 Demonstrated practical Group Policy administration, endpoint security configuration and troubleshooting skills relevant to IT Support and Service Desk roles.
 
-**Day 6 Status: Completed**
+**Status: Completed**
 
 ---
 ---
 
-## Day 7 – Shared Folders, NTFS Permissions and Network Drive Mapping
-
+## 07 – File Sharing and NTFS Permissions
 ### Objective
 
 Implement secure departmental file sharing using Windows Server 2022, Active Directory security groups, SMB share permissions and NTFS permissions. Validate authorised and unauthorised access from a domain-joined Windows 11 workstation.
@@ -1244,16 +1294,16 @@ When accessing files over a network, effective access is determined by the combi
 
 | Screenshot | Description |
 |---|---|
-| [01 – Departmental Folder Creation](screenshots/day-07/01-departmental-folder-creation.png) | Creation of five departmental folders |
-| [02 – IT Share Permissions](screenshots/day-07/02-it-share-permissions.png) | Group-based share permission configuration |
-| [03 – IT NTFS Permissions](screenshots/day-07/03-it-ntfs-permissions.png) | IT folder access control |
-| [04 – Finance NTFS Permissions](screenshots/day-07/04-finance-ntfs-permissions.png) | Finance folder access control |
-| [05 – HR NTFS Permissions](screenshots/day-07/05-hr-ntfs-permissions.png) | HR folder access control |
-| [06 – Sales NTFS Permissions](screenshots/day-07/06-sales-ntfs-permissions.png) | Sales folder access control |
-| [07 – Security NTFS Permissions](screenshots/day-07/07-security-ntfs-permissions.png) | Security folder access control |
-| [08 – Network Drive Mapping](screenshots/day-07/08-it-network-drive-mapping.png) | Successfully mapped IT network drive |
-| [09 – Authorised File Access](screenshots/day-07/09-authorised-file-access.png) | Successful file creation and write access |
-| [10 – Unauthorised Access Denied](screenshots/day-07/10-unauthorised-access-denied.png) | Restricted access to the Finance folder |
+| [01 – Departmental Folder Creation](screenshots/07%20%E2%80%93%20File%20Sharing%20and%20NTFS%20Permissions/01-departmental-folder-creation.png) | Creation of five departmental folders |
+| [02 – IT Share Permissions](screenshots/07%20%E2%80%93%20File%20Sharing%20and%20NTFS%20Permissions/02-it-share-permissions.png) | Group-based share permission configuration |
+| [03 – IT NTFS Permissions](screenshots/07%20%E2%80%93%20File%20Sharing%20and%20NTFS%20Permissions/03-it-ntfs-permissions.png) | IT folder access control |
+| [04 – Finance NTFS Permissions](screenshots/07%20%E2%80%93%20File%20Sharing%20and%20NTFS%20Permissions/04-finance-ntfs-permissions.png) | Finance folder access control |
+| [05 – HR NTFS Permissions](screenshots/07%20%E2%80%93%20File%20Sharing%20and%20NTFS%20Permissions/05-hr-ntfs-permissions.png) | HR folder access control |
+| [06 – Sales NTFS Permissions](screenshots/07%20%E2%80%93%20File%20Sharing%20and%20NTFS%20Permissions/06-sales-ntfs-permissions.png) | Sales folder access control |
+| [07 – Security NTFS Permissions](screenshots/07%20%E2%80%93%20File%20Sharing%20and%20NTFS%20Permissions/07-security-ntfs-permissions.png) | Security folder access control |
+| [08 – Network Drive Mapping](screenshots/07%20%E2%80%93%20File%20Sharing%20and%20NTFS%20Permissions/08-it-network-drive-mapping.png) | Successfully mapped IT network drive |
+| [09 – Authorised File Access](screenshots/07%20%E2%80%93%20File%20Sharing%20and%20NTFS%20Permissions/09-authorised-file-access.png) | Successful file creation and write access |
+| [10 – Unauthorised Access Denied](screenshots/07%20%E2%80%93%20File%20Sharing%20and%20NTFS%20Permissions/10-unauthorised-access-denied.png) | Restricted access to the Finance folder |
 
 ### 9. Skills Demonstrated
 
@@ -1281,12 +1331,12 @@ Successfully implemented departmental file sharing and demonstrated secure acces
 
 Validated authorised file creation and write access while preventing unauthorised access to another department's shared resources.
 
-**Day 7 Status: Completed.**
+**Status: Completed.**
 
 ---
 ---
 
-## Day 8 – Real-World IT Service Desk Incident Simulation
+## 08 – IT Service Desk Incident Management
 
 ### Objective
 
@@ -1371,8 +1421,8 @@ The employee successfully accessed the Windows 11 desktop.
 
 #### Evidence
 
-- [Account Diagnosis](screenshots/day-08/01-password-reset-account-diagnosis.png)
-- [Successful Employee Login](screenshots/day-08/02-password-reset-login-success.png)
+- [Account Diagnosis](screenshots/08%20%E2%80%93%20IT%20Service%20Desk%20Incident%20Management/01-password-reset-account-diagnosis.png)
+- [Successful Employee Login](screenshots/08%20%E2%80%93%20IT%20Service%20Desk%20Incident%20Management/02-password-reset-login-success.png)
 
 **Incident Status: Resolved and Closed**
 
@@ -1435,9 +1485,9 @@ The employee successfully accessed the Windows workstation following the account
 
 #### Evidence
 
-- [Account Lockout Incident](screenshots/day-08/03-account-lockout-incident.png)
-- [Account Unlock Configuration](screenshots/day-08/04-account-unlock-resolution.png)
-- [Successful Login After Unlock](screenshots/day-08/05-account-unlock-login-success.png)
+- [Account Lockout Incident](screenshots/08%20%E2%80%93%20IT%20Service%20Desk%20Incident%20Management/03-account-lockout-incident.png)
+- [Account Unlock Configuration](screenshots/08%20%E2%80%93%20IT%20Service%20Desk%20Incident%20Management/04-account-unlock-resolution.png)
+- [Successful Login After Unlock](screenshots/08%20%E2%80%93%20IT%20Service%20Desk%20Incident%20Management/05-account-unlock-login-success.png)
 
 **Incident Status: Resolved and Closed**
 
@@ -1493,7 +1543,7 @@ The successful IP connectivity test demonstrated that the workstation could comm
 
 #### Additional Troubleshooting Observation
 
-The standard domain employee account was prevented from accessing network adapter settings by the Group Policy restrictions implemented on Day 6.
+The standard domain employee account was prevented from accessing network adapter settings by the Group Policy restrictions implemented in Section 06 – Group Policy Management.
 
 An authorised local administrator account was used to perform the required network configuration changes without weakening the existing Group Policy.
 
@@ -1529,8 +1579,8 @@ The corrected hostname ping resolved to 192.168.100.10 and returned four success
 
 #### Evidence
 
-- [Network and DNS Diagnosis](screenshots/day-08/06-network-dns-diagnosis.png)
-- [Successful DNS Resolution](screenshots/day-08/07-network-dns-resolution-success.png)
+- [Network and DNS Diagnosis](screenshots/08%20%E2%80%93%20IT%20Service%20Desk%20Incident%20Management/06-network-dns-diagnosis.png)
+- [Successful DNS Resolution](screenshots/08%20%E2%80%93%20IT%20Service%20Desk%20Incident%20Management/07-network-dns-resolution-success.png)
 
 **Incident Status: Resolved and Closed**
 
@@ -1624,9 +1674,9 @@ The employee regained access to the IT departmental shared folder.
 
 #### Evidence
 
-- [Shared Folder Access Denied](screenshots/day-08/08-shared-drive-access-denied.png)
-- [Security Group Membership Restored](screenshots/day-08/09-security-group-membership-restored.png)
-- [Shared Folder Access Restored](screenshots/day-08/10-shared-drive-access-restored.png)
+- [Shared Folder Access Denied](screenshots/08%20%E2%80%93%20IT%20Service%20Desk%20Incident%20Management/08-shared-drive-access-denied.png)
+- [Security Group Membership Restored](screenshots/08%20%E2%80%93%20IT%20Service%20Desk%20Incident%20Management/09-security-group-membership-restored.png)
+- [Shared Folder Access Restored](screenshots/08%20%E2%80%93%20IT%20Service%20Desk%20Incident%20Management/10-shared-drive-access-restored.png)
 
 **Incident Status: Resolved and Closed**
 
@@ -1664,7 +1714,7 @@ The employee regained access to the IT departmental shared folder.
 | findstr | Filter command output |
 | File Explorer | Verify network resource access |
 
-### Windows Security Event IDs Reviewed
+### Windows Security Event ID Reference
 
 | Event ID | Description |
 |---|---|
@@ -1712,7 +1762,7 @@ Successfully completed four simulated IT Service Desk incidents covering authent
 
 Demonstrated structured troubleshooting, security-aware decision-making, root cause analysis, service restoration and professional incident documentation.
 
-**Day 8 Status: Completed**
+**Task Status: Completed**
 
 ---
 
@@ -1726,44 +1776,19 @@ The project focused on developing practical skills relevant to entry-level IT Su
 
 ### Project Completion Status
 
-| Day | Implementation | Status |
+|No.| Implementation | Status |
 |---|---|---|
-| Day 1 | Windows Server 2022 Installation | Completed |
-| Day 2 | Active Directory Domain Services and DNS | Completed |
-| Day 3 | Organisational Units, Users and Security Groups | Completed |
-| Day 4 | Windows 11 Deployment and Domain Join | Completed |
-| Day 5 | Password Resets and Account Lifecycle Management | Completed |
-| Day 6 | Group Policy Management | Completed |
-| Day 7 | Shared Folders and NTFS Permissions | Completed |
-| Day 8 | Real-World IT Service Desk Incident Simulation | Completed |
+| 1 | Windows Server 2022 Installation | Completed |
+| 2 | Active Directory Domain Services and DNS | Completed |
+| 3 | Organisational Units, Users and Security Groups | Completed |
+| 4 | Windows 11 Deployment and Domain Join | Completed |
+| 5 | Password Resets and Account Lifecycle Management | Completed |
+| 6 | Group Policy Management | Completed |
+| 7 | Shared Folders and NTFS Permissions | Completed |
+| 8 | Real-World IT Service Desk Incident Simulation | Completed |
 
-### Final Lab Architecture
 
-```text
-                 TechCorp Enterprise Home Lab
-                  Domain: ad.techcorp.test
-
-                  VirtualBox Host Machine
-                            |
-              Internal Network: TechCorp-LAN
-                    192.168.100.0/24
-                            |
-             +--------------+--------------+
-             |                             |
-      TECHCORP-DC01                 TECHCORP-PC01
-      Windows Server 2022           Windows 11 Pro
-      192.168.100.10                192.168.100.20
-             |                             |
-      Active Directory              Domain Authentication
-      DNS Services                  Group Policy Enforcement
-      Group Policy                  Network Drive Access
-      User Management               Client Troubleshooting
-      Security Groups               Employee Workstation
-      SMB File Sharing
-      NTFS Permissions
-```
-
-The domain controller also uses a NAT adapter for external connectivity. The diagram focuses on the internal enterprise lab network.
+---
 
 ### Technologies Used
 
@@ -1801,7 +1826,7 @@ This home lab provided practical experience in enterprise Windows administration
 
 The project demonstrates the ability to build and maintain an Active Directory environment, investigate technical incidents, implement appropriate resolutions and document outcomes while maintaining security best practices.
 
-### Project Author
+## Project Author
 
 **Darshan Vasudeva Reddy**
 
@@ -1811,6 +1836,6 @@ The project demonstrates the ability to build and maintain an Active Directory e
 
 **Project Status: Completed**
 
-**Lab Completion: 8/8 Days – 100%**
+**Lab Completion:100%**
 
 ---
